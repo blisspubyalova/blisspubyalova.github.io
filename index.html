@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bliss Pub &amp; Kitchen Menü</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600;1,700&family=Quicksand:wght@400;500;600;700&family=Montserrat:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#7a002c; --deep:#5c0021; --cream:#fbf4d5; --red:#e00000;
+    --line:rgba(251,244,213,.22); --muted:rgba(251,244,213,.72);
+    --s-line:rgba(122,0,44,.18); --s-muted:rgba(122,0,44,.66);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--cream);font-family:Quicksand,system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:640px;margin:0 auto;padding:0 18px}
+  [hidden]{display:none !important}
+  button{font:inherit;color:inherit}
+
+  /* home */
+  header.home{text-align:center;padding:34px 18px 18px;background:radial-gradient(ellipse at top,#9a0b40 0%,var(--bg) 70%)}
+  .logo-img{display:block;width:min(150px,40vw);height:auto;margin:0 auto}
+  .logo-img.small{width:110px;margin-bottom:18px}
+  .hello{margin-top:18px;font-size:14px;color:var(--muted)}
+  .hello b{color:var(--cream);font-weight:600}
+  .group-title{font-family:Montserrat,sans-serif;font-weight:500;font-size:12px;letter-spacing:.5em;text-transform:uppercase;color:var(--muted);text-align:center;margin:30px 0 14px;display:flex;align-items:center;gap:14px}
+  .group-title::before,.group-title::after{content:"";flex:1;height:1px;background:var(--line)}
+  .cats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .cat{position:relative;display:block;aspect-ratio:1/1;border-radius:18px;overflow:hidden;text-decoration:none;color:var(--cream);background:linear-gradient(150deg,#9a0b40 0%,var(--deep) 100%);border:1px solid var(--line);box-shadow:0 10px 22px -14px rgba(0,0,0,.7)}
+  .cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .cat .ico{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:46%;color:rgba(251,244,213,.5)}
+  .cat .lbl{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 11px;background:linear-gradient(to top,rgba(40,0,14,.88),rgba(40,0,14,0))}
+  .cat .lbl b{display:block;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:700;font-size:19px;line-height:1.15}
+  .cat .lbl small{font-size:12px;color:var(--muted);font-weight:600}
+  .cat:active{transform:scale(.98)}
+
+  /* category view */
+  .topbar{position:sticky;top:0;z-index:10;background:rgba(106,0,38,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .topbar .in{display:flex;align-items:center;gap:12px;max-width:640px;margin:0 auto;padding:10px 18px}
+  .back{flex:0 0 auto;display:flex;align-items:center;gap:6px;background:var(--cream);color:var(--bg);border:0;border-radius:999px;padding:8px 14px 8px 10px;font-weight:700;font-size:13.5px;cursor:pointer;text-decoration:none}
+  .back svg{width:16px;height:16px}
+  .topbar .t{flex:1;min-width:0;text-align:right;line-height:1.2}
+  .topbar .t small{display:block;font-family:Montserrat,sans-serif;font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--muted)}
+  .topbar .t b{display:block;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:19px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cv-hero{margin:16px 0 0;height:150px;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(150deg,#9a0b40 0%,var(--deep) 100%);border:1px solid var(--line)}
+  .cv-hero img{width:100%;height:100%;object-fit:cover}
+  .cv-hero .ico{position:absolute;right:18px;top:50%;transform:translateY(-50%);width:96px;color:rgba(251,244,213,.35)}
+  .cv-hero h2{position:absolute;left:18px;bottom:14px;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:700;font-size:32px;line-height:1.1;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+  .cv-hero h2::after{content:".";color:var(--red);font-style:normal}
+  .cv-note{font-size:13px;color:var(--muted);margin-top:10px}
+  .items{margin-top:14px;background:var(--cream);border-radius:16px;padding:4px 14px;box-shadow:0 10px 24px -14px rgba(0,0,0,.6);color:var(--bg)}
+  .item{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;text-align:left;cursor:pointer;padding:12px 0;border-bottom:1px solid rgba(122,0,44,.12);color:var(--bg)}
+  .item:last-child{border-bottom:none}
+  .item:focus-visible{outline:2px solid var(--bg);outline-offset:2px;border-radius:8px}
+  .thumb{flex:0 0 64px;width:64px;height:64px;border-radius:12px;overflow:hidden;background:linear-gradient(150deg,#9a0b40,var(--deep));display:grid;place-items:center}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb .ico{width:56%;color:rgba(251,244,213,.6)}
+  .info{flex:1;min-width:0}
+  .row{display:flex;align-items:baseline;gap:10px}
+  .name{font-weight:700;font-size:15.5px;line-height:1.3}
+  .tag{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);background:var(--bg);border-radius:4px;padding:2px 6px;margin-left:6px;white-space:nowrap;font-weight:700;vertical-align:2px}
+  .dots{flex:1;border-bottom:1px dotted rgba(122,0,44,.35);transform:translateY(-4px);min-width:12px}
+  .price{font-weight:700;white-space:nowrap}
+  .hint{display:block;font-size:12.5px;color:var(--s-muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+  .vars{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .vars span{font-size:12.5px;font-weight:700;background:rgba(122,0,44,.08);border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .vars em{font-style:normal;font-weight:500;color:var(--s-muted)}
+  .svars{margin-top:14px;border-top:1px solid var(--s-line)}
+  .svars div{display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid var(--s-line);font-size:16px}
+  .svars span{color:var(--s-muted);font-weight:600}
+  .svars b{font-weight:700}
+  .chev{color:var(--s-muted);font-size:20px;flex:0 0 auto}
+  .next{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+  .next a{flex:1;text-decoration:none;color:var(--cream);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600;background:rgba(0,0,0,.12)}
+  .next a small{display:block;color:var(--muted);font-size:11px;font-weight:500}
+  .next a.r{text-align:right}
+
+  /* detail sheet */
+  .backdrop{position:fixed;inset:0;background:rgba(20,0,8,.6);backdrop-filter:blur(3px);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+  .backdrop.open{opacity:1;pointer-events:auto}
+  .sheet{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:640px;max-height:94vh;overflow-y:auto;background:var(--cream);color:var(--bg);border-radius:22px 22px 0 0;z-index:41;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);padding-bottom:env(safe-area-inset-bottom,0px)}
+  .sheet.open{transform:none}
+  .sheet .grab{width:44px;height:5px;border-radius:3px;background:var(--s-line);margin:10px auto 0}
+  .sheet .close{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:0;background:var(--bg);color:var(--cream);font-size:22px;line-height:1;cursor:pointer;z-index:2}
+  .sheet .hero{margin:12px 16px 0;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:linear-gradient(150deg,#9a0b40,var(--deep));display:grid;place-items:center}
+  .sheet .hero img{width:100%;height:100%;object-fit:cover;display:block}
+  .sheet .hero > div{width:100%;text-align:center}
+  .sheet .hero .ico{display:block;width:120px;color:rgba(251,244,213,.45);margin:0 auto}
+  .sheet .hero .soon{display:block;font-weight:600;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(251,244,213,.7);margin-top:12px;text-align:center}
+  .sheet .body{padding:18px 22px 30px}
+  .sheet .scat{font-family:Montserrat,sans-serif;font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--s-muted)}
+  .sheet h3{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:700;font-size:30px;line-height:1.15;margin-top:6px}
+  .sheet .sprice{font-weight:700;font-size:20px;margin-top:6px}
+  .sheet .sdesc{color:var(--s-muted);font-size:15px;margin-top:12px;font-weight:500}
+  .sheet .snote{margin-top:14px;font-size:13px;background:rgba(122,0,44,.06);border:1px solid var(--s-line);border-radius:10px;padding:8px 12px;font-weight:600}
+  body.lock{overflow:hidden}
+
+  footer{text-align:center;color:var(--muted);font-size:12.5px;padding:44px 18px 52px;border-top:1px solid var(--line);margin-top:44px}
+  footer p+p{margin-top:6px}
+  .contact{display:grid;gap:10px;max-width:420px;margin:0 auto 22px;text-align:left}
+  .cbtn{display:flex;align-items:center;gap:14px;text-decoration:none;background:var(--cream);color:var(--bg);border-radius:14px;padding:12px 16px;box-shadow:0 8px 20px -14px rgba(0,0,0,.6)}
+  .cbtn svg{flex:0 0 26px;width:26px;height:26px}
+  .cbtn b{display:block;font-size:15px;font-weight:700}
+  .cbtn small{display:block;font-size:12.5px;color:var(--s-muted);font-weight:600}
+  .cbtn:active{transform:scale(.98)}
+  .addr{color:var(--cream);font-weight:600;margin-bottom:14px}
+  .addr a{color:var(--cream)}
+
+</style>
+</head>
+<body>
+
+<div id="home">
+  <header class="home">
+    <img class="logo-img" src="logo.png" alt="bliss. Pub &amp; Kitchen" width="900" height="454">
+    <p class="hello">Henüz yazılmamış <b>güzel gecelerin</b> habercisi…</p>
+  </header>
+  <main class="wrap" id="catsEl"></main>
+</div>
+
+<div id="catView" hidden>
+  <div class="topbar"><div class="in">
+    <a class="back" href="#" id="backBtn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>Kategoriler</a>
+    <div class="t"><small id="cvGroup"></small><b id="cvTitle"></b></div>
+  </div></div>
+  <main class="wrap" id="cvBody"></main>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sTitle" aria-hidden="true">
+  <div class="grab"></div>
+  <button class="close" id="sClose" aria-label="Kapat">×</button>
+  <div class="hero" id="sHero"></div>
+  <div class="body">
+    <div class="scat" id="sCat"></div>
+    <h3 id="sTitle"></h3>
+    <div class="sprice" id="sPrice"></div>
+    <div class="sdesc" id="sDesc"></div>
+    <div class="svars" id="sVars" hidden></div>
+    <div class="snote" id="sNote" hidden></div>
+  </div>
+</div>
+
+<footer>
+  <img class="logo-img small" src="logo.png" alt="bliss. Pub &amp; Kitchen" width="900" height="454">
+  <div class="contact">
+    <a class="cbtn" href="https://www.google.com/maps/search/?api=1&query=Bliss%20Pub%2C%20R%C3%BCstem%20Pa%C5%9Fa%2C%20Gazi%20Pa%C5%9Fa%20Cd.%20No%3A32/B%2C%2077100%20Yalova%20Merkez/Yalova" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      <span><b>Yol tarifi al</b><small>Gazi Paşa Cd. No:32/B, Yalova</small></span></a>
+    <a class="cbtn" href="https://www.instagram.com/blisspubyalova/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>
+      <span><b>Instagram'da takip et</b><small>@blisspubyalova</small></span></a>
+    <a class="cbtn" href="https://wa.me/905521522777" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 2 2 3.8 4.2 4.4l1.2-1.2 2 .8c-.2 1.3-1.3 2-2.5 1.8C10.8 14.8 8.3 12.3 8 9.2 7.9 8 8.6 7 9.9 6.8l.8 2z"/></svg>
+      <span><b>Rezervasyon · WhatsApp</b><small>0552 152 27 77</small></span></a>
+  </div>
+  <p class="addr">Rüstem Paşa, Gazi Paşa Cd. No:32/B, 77100 Yalova Merkez/Yalova<br>Tel: <a href="tel:+905521522777">0552 152 27 77</a></p>
+  <p>Alkollü içecekler 18 yaş altındaki kişilere servis edilmez.</p>
+  <p>Alerjen bilgisi için lütfen servis personelimize danışınız.</p>
+</footer>
+
+<script>
+/* ============================================================
+   MENÜ VERİSİ
+   - Fiyat: price:"450 ₺" (boşsa gösterilmez)
+   - Ürün fotoğrafı: img:"img/urun-adi.jpg"
+   - Kategori fotoğrafı: kategoriye img:"img/kategori.jpg"
+   ============================================================ */
+const MENU = [
+  { group: "Mutfak" },
+  { id:"baslangiclar", img:"img/01385.jpg", title:"Başlangıçlar", items:[
+    { name:"Peynir Tabağı", img:"img/01382.jpg", thumb:"img/t/01382.jpg", desc:"Parmesan, gravyer, gouda, isli peynir, Ezine peyniri", price:"" },
+    { name:"Beet Carpaccio", img:"img/01604.jpg", thumb:"img/t/01604.jpg", desc:"Pancar, roka, gravyer, ceviz, özel sos", price:"" },
+    { name:"Karışık Turşu Tabağı (Chow Chow)", img:"img/01700.jpg", thumb:"img/t/01700.jpg", desc:"Lahana, kornişon, erik, fasulye, havuç, bamya", price:"" },
+    { name:"Olives, Pickles & Cheese", img:"img/02973.jpg", thumb:"img/t/02973.jpg", desc:"Kokteyl zeytin, kornişon turşu, Balkan sucuğu, gravyer", price:"" },
+  ]},
+  { id:"salatalar", img:"img/01544.jpg", title:"Salatalar", items:[
+    { name:"Sezar Salata", img:"img/01990.jpg", thumb:"img/t/01990.jpg", desc:"Iceberg, kıtır ekmek, ızgara tavuk, domates, salatalık, parmesan, özel sos", price:"550 ₺" },
+    { name:"Tulum Peynirli Roka Salatası", img:"img/01449.jpg", thumb:"img/t/01449.jpg", desc:"Roka, tulum peyniri, domates, salatalık, özel sos", price:"500 ₺" },
+    { name:"Ton Balıklı Salata", img:"img/01661.jpg", thumb:"img/t/01661.jpg", desc:"Akdeniz yeşillikleri, ton balığı, mısır, domates, salatalık, özel sos", price:"600 ₺" },
+    { name:"Deniz Mahsullü Salata", img:"img/01544.jpg", thumb:"img/t/01544.jpg", desc:"Akdeniz yeşillikleri, kalamar, karides, iç midye, domates, salatalık, mısır, Meksika fasulyesi, özel sos", price:"650 ₺" },
+  ]},
+  { id:"borekler", img:"img/01775.jpg", title:"Çıtır Börekler", items:[
+    { name:"Avcı Böreği", desc:"Dana kıyma, soğan, ceviz, baharatlar", price:"400 ₺" },
+    { name:"Paçanga Böreği", img:"img/01836.jpg", thumb:"img/t/01836.jpg", desc:"Pastırma, kaşar peyniri, kapya biber, yeşil biber", price:"400 ₺" },
+    { name:"Sigara Böreği", img:"img/01775.jpg", thumb:"img/t/01775.jpg", desc:"Ezine peyniri, maydanoz", price:"300 ₺" },
+  ]},
+  { id:"ara-sicaklar", img:"img/01867.jpg", title:"Ara Sıcaklar", items:[
+    { name:"Patates Kızartması", desc:"Özel soslarla servis edilir", price:"250 ₺" },
+    { name:"Peynir Topları", img:"img/01916.jpg", thumb:"img/t/01916.jpg", desc:"Cheddar, kaşar, özel kaplama", price:"300 ₺" },
+    { name:"Bliss Sausage Special", img:"img/01942.jpg", thumb:"img/t/01942.jpg", desc:"Cheddar dolgulu, özel kaplamalı stick sosis", price:"400 ₺", tag:"Bliss" },
+    { name:"Soğan Tempura", desc:"Özel kaplamalı soğan, özel sos", price:"250 ₺" },
+    { name:"Tavuk Tempura", img:"img/02026.jpg", thumb:"img/t/02026.jpg", desc:"Özel kaplamalı tavuk, özel sos", price:"350 ₺" },
+    { name:"Bliss Mix", img:"img/01867.jpg", thumb:"img/t/01867.jpg", desc:"Patates kızartması, nugget, soğan halkası, kroket, mozzarella sticks, sosis", price:"600 ₺", tag:"Bliss" },
+  ]},
+  { id:"deniz-urunleri", img:"img/02106.jpg", title:"Deniz Ürünleri", note:"Bliss Special · Gluten içerir.", items:[
+    { name:"Kalamar Tava", img:"img/02193.jpg", thumb:"img/t/02193.jpg", price:"700 ₺" },
+    { name:"Midye Tava", img:"img/02067.jpg", thumb:"img/t/02067.jpg", price:"650 ₺" },
+    { name:"Bliss Karides", img:"img/02229.jpg", thumb:"img/t/02229.jpg", price:"800 ₺" },
+    { name:"Bliss Fish", price:"700 ₺" },
+    { name:"Midye Dolma", img:"img/02125.jpg", thumb:"img/t/02125.jpg", price:"450 ₺" },
+  ]},
+  { id:"tostlar", title:"Güne Başlangıç", note:"Tost çeşitleri", items:[
+    { name:"Ayvalık Tost", price:"" },
+    { name:"Sucuklu Kaşarlı Tost", price:"" },
+    { name:"Kaşarlı Tost", price:"" },
+  ]},
+  { id:"pizzalar", img:"img/02463.jpg", title:"Pizzalar", items:[
+    { name:"Buffalo Soslu Tavuklu Pizza", img:"img/02429.jpg", thumb:"img/t/02429.jpg", desc:"Tavuk, buffalo sos, mozzarella, pizza sosu", price:"720 ₺" },
+    { name:"Bliss Pizza", img:"img/02463.jpg", thumb:"img/t/02463.jpg", desc:"Balkan sucuğu, mozzarella, pizza sosu · Sucuk severler için", price:"800 ₺", tag:"Bliss" },
+    { name:"Margarita Pizza", img:"img/02492.jpg", thumb:"img/t/02492.jpg", desc:"Mozzarella, misket domates, pizza sosu, fesleğen", price:"620 ₺" },
+    { name:"Vejetaryen Pizza", img:"img/02508.jpg", thumb:"img/t/02508.jpg", desc:"Renkli biberler, mantar, mısır, zeytin, domates, pizza sosu", price:"650 ₺" },
+  ]},
+  { id:"makarnalar", img:"img/02367.jpg", title:"Makarnalar", items:[
+    { name:"Fesleğenli Domatesli Fettuccine", img:"img/02555.jpg", thumb:"img/t/02555.jpg", price:"500 ₺" },
+    { name:"Deniz Mahsullü Fettuccine", price:"750 ₺" },
+    { name:"Pesto Soslu Fettuccine", img:"img/02367.jpg", thumb:"img/t/02367.jpg", price:"550 ₺" },
+  ]},
+  { id:"mezeler", title:"Mezeler", items:[
+    { name:"5'li Meze Seti", desc:"Rakı severler için", price:"" },
+    { name:"Beyaz Peynir", price:"" },
+  ]},
+  { id:"burgerler", img:"img/02622.jpg", title:"Burgerler", items:[
+    { name:"Bliss Hamburger", img:"img/02573.jpg", thumb:"img/t/02573.jpg", price:"600 ₺" },
+    { name:"Bliss Tavuk Burger", img:"img/02706.jpg", thumb:"img/t/02706.jpg", price:"500 ₺" },
+    { name:"Bliss Cheeseburger", img:"img/02622.jpg", thumb:"img/t/02622.jpg", price:"650 ₺" },
+    { name:"Bliss Fish Burger", price:"550 ₺" },
+  ]},
+  { id:"ana-yemekler", img:"img/02900.jpg", title:"Ana Yemekler", items:[
+    { name:"Bliss Şnitzel", img:"img/02768.jpg", thumb:"img/t/02768.jpg", price:"550 ₺" },
+    { name:"Bliss Cordon Bleu", img:"img/02791.jpg", thumb:"img/t/02791.jpg", price:"650 ₺" },
+    { name:"Tava Ciğer", img:"img/02829.jpg", thumb:"img/t/02829.jpg", price:"700 ₺" },
+    { name:"Tava Mezgit", img:"img/03007.jpg", thumb:"img/t/03007.jpg", price:"650 ₺" },
+    { name:"Izgara Köfte", img:"img/02900.jpg", thumb:"img/t/02900.jpg", price:"650 ₺" },
+    { name:"Izgara Tavuk", img:"img/02914.jpg", thumb:"img/t/02914.jpg", price:"550 ₺" },
+    { name:"Kuzu Uykuluklu Kokoreç", img:"img/02967.jpg", thumb:"img/t/02967.jpg", price:"750 ₺" },
+    { name:"Sac Kavurma", price:"" },
+  ]},
+  { id:"tatlilar", title:"Tatlılar", items:[
+    { name:"Sufle", price:"400 ₺" },
+    { name:"San Sebastian Cheesecake", price:"400 ₺" },
+  ]},
+
+  { group: "Bar" },
+  { id:"special-cocktails", img:"img/02305.jpg", title:"Special Cocktails", items:[
+    { name:"Passion Royal", desc:"Votka, passion fruit püresi, lime, vanilya şurubu, ananas suyu", price:"" },
+    { name:"Blue Lagoon", desc:"Votka, Blue Curaçao, limon suyu, limonlu gazoz", price:"" },
+    { name:"Strawberry Kiss", desc:"Votka, çilek püresi, lime, şeker şurubu, ananas suyu", price:"" },
+    { name:"Blackberry Mule", desc:"Votka, böğürtlen püresi, lime, ginger beer, şeker şurubu", price:"" },
+    { name:"Tropical Sunset", desc:"Beyaz rom, portakal suyu, ananas suyu, grenadine", price:"" },
+    { name:"Green Apple Fizz", desc:"Cin, yeşil elma şurubu, lime, şeker şurubu, soda", price:"" },
+    { name:"Golden Passion", desc:"Beyaz rom, passion fruit püresi, limon suyu, bal şurubu, mango suyu", price:"" },
+  ]},
+  { id:"klasik-kokteyller", img:"img/02281.jpg", title:"Klasik Kokteyller", items:[
+    { name:"Piña Colada", desc:"Beyaz rom, hindistan cevizi kreması, ananas suyu", price:"" },
+    { name:"Mojito", desc:"Beyaz rom, lime, şeker, taze nane, soda", price:"" },
+    { name:"Margarita", img:"img/02281.jpg", thumb:"img/t/02281.jpg", desc:"Tekila, Triple Sec, lime, tuzlu bardak kenarı", price:"" },
+    { name:"Cosmopolitan", desc:"Votka, Cointreau, lime, cranberry suyu", price:"" },
+    { name:"Negroni", desc:"Cin, Campari, kırmızı tatlı vermut", price:"" },
+    { name:"Aperol Spritz", desc:"Prosecco, Aperol, soda", price:"" },
+    { name:"Long Island Iced Tea", desc:"Votka, cin, beyaz rom, tekila, Triple Sec, limon suyu, şeker şurubu, kola", price:"" },
+    { name:"Lynchburg Lemonade", desc:"Jack Daniel's, Triple Sec, limon suyu, şeker şurubu, limonlu gazoz", price:"" },
+    { name:"Espresso Martini", desc:"Votka, kahve likörü, şeker şurubu, taze espresso", price:"" },
+    { name:"Jameson Irish Coffee", desc:"Jameson, sıcak filtre kahve, esmer şeker, çırpılmış krema", price:"" },
+    { name:"Jameson Whiskey Sour", desc:"Jameson, taze limon suyu, şeker şurubu · İsteğe bağlı yumurta akı ve Angostura", price:"" },
+  ]},  { id:"biralar", title:"Biralar", items:[
+    { name:"Efes Malt", price:"200 ₺" },
+    { name:"Efes Özel", price:"250 ₺" },
+    { name:"Efes Pilsen", price:"200 ₺" },
+    { name:"Miller", desc:"33 cl", price:"240 ₺" },
+    { name:"Bomonti", price:"250 ₺" },
+    { name:"Beck's", price:"270 ₺" },
+    { name:"Bud", price:"280 ₺" },
+    { name:"Corona", desc:"33 cl", price:"330 ₺" },
+    { name:"Belfast", price:"250 ₺" },
+  ]},
+  { id:"saraplar", title:"Şaraplar", note:"Kırmızı ve beyaz şaraplar şişe fiyatıdır.", items:[
+    { name:"Kadeh Şarap", price:"350 ₺" },
+    { name:"Sarafin", price:"3.800 ₺" },
+    { name:"Doluca Kav", price:"2.500 ₺" },
+    { name:"DLC Öküzgözü", price:"2.500 ₺" },
+    { name:"DLC Boğazkere", price:"2.500 ₺" },
+    { name:"DLC Kalecik Karası", price:"2.400 ₺" },
+    { name:"DLC Shiraz", price:"2.500 ₺" },
+  ]},
+  { id:"rose-saraplar", title:"Rosé Şaraplar", note:"Şişe fiyatıdır.", items:[
+    { name:"DLC Sarafin", price:"3.300 ₺" },
+    { name:"DLC Leona", price:"2.600 ₺" },
+    { name:"DLC Playa", price:"2.500 ₺" },
+  ]},
+  { id:"raki", title:"Rakı", items:[
+    { name:"Yeni Rakı", price:"", prices:[["Tek","250 ₺"], ["Duble","400 ₺"], ["Şişe 35 cl","1.400 ₺"], ["Şişe 70 cl","2.500 ₺"]] },
+    { name:"Efe Gold", price:"", prices:[["Tek","350 ₺"], ["Duble","500 ₺"]] },
+    { name:"Beylerbeyi", price:"", prices:[["Tek","370 ₺"], ["Duble","550 ₺"]] },
+  ]},
+  { id:"votka", title:"Votka", items:[
+    { name:"Gilbey's", price:"", prices:[["Tek","200 ₺"], ["Duble","370 ₺"], ["Şişe 35 cl","1.200 ₺"], ["Şişe 70 cl","2.200 ₺"]] },
+    { name:"Absolut", price:"", prices:[["Tek","350 ₺"], ["Duble","500 ₺"], ["Şişe","4.500 ₺"]] },
+  ]},
+  { id:"cin", title:"Cin", items:[
+    { name:"Beefeater", price:"", prices:[["Tek","350 ₺"], ["Duble","500 ₺"], ["Şişe","4.000 ₺"]] },
+    { name:"Gilbey's", price:"", prices:[["Şişe 35 cl","1.200 ₺"], ["Şişe 70 cl","2.200 ₺"]] },
+    { name:"Hendrick's", price:"", prices:[["Tek","500 ₺"], ["Duble","600 ₺"], ["Şişe","7.500 ₺"]] },
+    { name:"Bombay", price:"", prices:[["Tek","400 ₺"], ["Duble","500 ₺"], ["Şişe","4.500 ₺"]] },
+    { name:"Gordon's", price:"", prices:[["Tek","350 ₺"], ["Duble","500 ₺"], ["Şişe","4.500 ₺"]] },
+  ]},
+  { id:"viski", title:"Viski", items:[
+    { name:"Jack Daniel's", price:"", prices:[["Tek","400 ₺"], ["Duble","500 ₺"], ["Şişe","5.000 ₺"]] },
+    { name:"Gentleman Jack", price:"", prices:[["Tek","500 ₺"], ["Duble","600 ₺"], ["Şişe","5.500 ₺"]] },
+    { name:"Black Label", price:"", prices:[["Tek","400 ₺"], ["Duble","500 ₺"], ["Şişe","5.500 ₺"]] },
+    { name:"Chivas 12–18 Yıl", price:"", prices:[["Şişe","12.000 ₺"]] },
+  ]},
+  { id:"shotlar", title:"Shotlar", items:[
+    { name:"Tekila", price:"", prices:[["Tek","250 ₺"]] },
+    { name:"Jägermeister", price:"", prices:[["Tek","250 ₺"]] },
+  ]},
+
+];
+
+
+/* Fotoğraf yokken gösterilen çizim ikonlar */
+const ICONS = {
+  baslangiclar:'<rect x="3" y="15" width="18" height="3" rx="1.5"/><path d="M5 15l3-6h8l3 6"/><circle cx="10" cy="12" r="1"/><circle cx="14" cy="11.5" r=".8"/>',
+  salatalar:'<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 11c0-3 2-5 4-6M12 11c0-2.5 1.5-4.5 4-5.5M7 8.5c1 .2 2 1 2.5 2.5"/>',
+  borekler:'<rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-20 12 12)"/><path d="M8 8.5l2 6M12 7l2 6"/>',
+  'ara-sicaklar':'<path d="M6 10h12l-1.5 11h-9z"/><path d="M8 10V4M10.5 10V3M13 10V3.5M15.5 10V4.5"/>',
+  'deniz-urunleri':'<path d="M3 12c3-5 9-6 14-2l4-3v10l-4-3c-5 4-11 3-14-2z"/><circle cx="8" cy="11" r=".9"/>',
+  tostlar:'<path d="M5 20V10a4 4 0 0 1 1-7h12a4 4 0 0 1 1 7v10z"/><path d="M8 13h8M8 16h6"/>',
+  pizzalar:'<path d="M12 21L3.5 6Q12 1 20.5 6z"/><path d="M4.6 8Q12 4 19.4 8"/><circle cx="10" cy="11" r="1.2"/><circle cx="14" cy="13" r="1.2"/><circle cx="12" cy="16.5" r="1"/>',
+  makarnalar:'<path d="M3 13h18a9 7 0 0 1-18 0z"/><path d="M7 13c0-3 2-3 2-6M11 13c0-3 2-3 2-6M15 13c0-3 2-3 2-6"/>',
+  mezeler:'<circle cx="7" cy="8" r="4"/><circle cx="17" cy="8" r="4"/><circle cx="7" cy="17" r="4"/><circle cx="17" cy="17" r="4"/>',
+  burgerler:'<path d="M4 11a8 6 0 0 1 16 0z"/><path d="M3 14c2 1.2 4 1.2 6 0s4-1.2 6 0 4 1.2 6 0"/><path d="M4.5 17h15a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3z"/>',
+  'ana-yemekler':'<path d="M3 17h18"/><path d="M5 17a7 7 0 0 1 14 0"/><path d="M12 8V6.5"/><circle cx="12" cy="5.5" r="1"/><path d="M4 20h16"/>',
+  tatlilar:'<path d="M4 20V12l16-5v13z"/><path d="M4 12l16-5"/><path d="M4 15.5h16"/><circle cx="15" cy="5" r="1.3"/>',
+  'special-cocktails':'<path d="M4 4h16l-8 9z"/><path d="M12 13v7M8 20h8"/><circle cx="14.5" cy="6.5" r="1.3"/><path d="M15.5 5.5l3-3"/>',
+  'klasik-kokteyller':'<path d="M7 6h10l-1 15H8z"/><path d="M14 2l-1.5 12"/><path d="M7.4 11h9.2"/><circle cx="10.5" cy="15" r="1"/>',
+  biralar:'<path d="M5 7h10v13H5z"/><path d="M15 10h2.5a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H15"/><path d="M5 7c0-2 1.5-3 3-2.5C9 3 11 3 12 4.5c1.5-.5 3 .5 3 2.5"/><path d="M8.5 11v6M11.5 11v6"/>',
+  saraplar:'<path d="M8 3h8c0 5-1.6 8-4 8s-4-3-4-8z"/><path d="M12 11v8M8.5 20h7M8.3 6h7.4"/>',
+  'rose-saraplar':'<path d="M8 3h8c0 5-1.6 8-4 8s-4-3-4-8z"/><path d="M12 11v8M8.5 20h7M8.3 6h7.4"/>',
+  raki:'<path d="M8 3h8l-1 18H9z"/><path d="M8.4 10h7.2"/><path d="M10 14h.01M13 16h.01M11.5 18h.01"/>',
+  votka:'<path d="M10 2h4v4l1.5 3v12h-7V9L10 6z"/><path d="M8.5 13h7v4h-7z"/>',
+  cin:'<path d="M7 6h10l-1 15H8z"/><circle cx="12" cy="13" r="2.5"/><path d="M12 10.5v5M9.5 13h5"/>',
+  viski:'<path d="M5 8h14l-1.5 12h-11z"/><path d="M6.5 13h11"/><rect x="9" y="9.5" width="3" height="3" rx=".5"/><rect x="12.5" y="10" width="2.6" height="2.6" rx=".5"/>',
+  shotlar:'<path d="M7 5h10l-1.6 15H8.6z"/><path d="M7.6 10h8.8"/>'
+};
+const icon = id => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[id]||ICONS['ana-yemekler']}</svg>`;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* data */
+const CATS = []; let grp = '';
+for (const m of MENU) { if (m.group) { grp = m.group; continue; } CATS.push({...m, group:grp}); }
+const byId = Object.fromEntries(CATS.map(c => [c.id, c]));
+
+/* home */
+const catsEl = document.getElementById('catsEl');
+let h = '', lastG = '';
+for (const c of CATS) {
+  if (c.group !== lastG) { if (lastG) h += '</div>'; h += `<div class="group-title">${esc(c.group)}</div><div class="cats">`; lastG = c.group; }
+  h += `<a class="cat" href="#${c.id}">${c.img ? `<img src="${esc(c.img)}" alt="" loading="lazy">` : icon(c.id)}
+    <span class="lbl"><b>${esc(c.title)}</b><small>${c.items.length} ürün</small></span></a>`;
+}
+catsEl.innerHTML = h + '</div>';
+
+/* category view */
+const home = document.getElementById('home'), cv = document.getElementById('catView'), cvBody = document.getElementById('cvBody');
+let current = null;
+function showCat(id){
+  const c = byId[id]; current = c;
+  document.getElementById('cvGroup').textContent = c.group;
+  document.getElementById('cvTitle').textContent = c.title;
+  const i = CATS.indexOf(c), prev = CATS[i-1], next = CATS[i+1];
+  cvBody.innerHTML =
+    `<div class="cv-hero">${c.img ? `<img src="${esc(c.img)}" alt="">` : icon(c.id)}<h2>${esc(c.title)}</h2></div>` +
+    (c.note ? `<div class="cv-note">${esc(c.note)}</div>` : '') +
+    `<div class="items">` + c.items.map((it, k) => `<button type="button" class="item" data-k="${k}">
+      <span class="thumb">${it.img ? `<img src="${esc(it.thumb||it.img)}" alt="" loading="lazy">` : icon(c.id)}</span>
+      <span class="info"><span class="row"><span class="name">${esc(it.name)}${it.tag ? `<span class="tag" lang="en">${esc(it.tag)}</span>` : ''}</span>` +
+      (it.price ? `<span class="dots"></span><span class="price">${esc(it.price)}</span>` : '') + `</span>` +
+      (it.desc ? `<span class="hint">${esc(it.desc)}</span>` : '') +
+      (it.prices ? `<span class="vars">${it.prices.map(p => `<span><em>${esc(p[0])}</em> ${esc(p[1])}</span>`).join('')}</span>` : '') +
+      `</span><span class="chev" aria-hidden="true">›</span></button>`).join('') + `</div>` +
+    `<div class="next">` + (prev ? `<a href="#${prev.id}"><small>‹ Önceki</small>${esc(prev.title)}</a>` : '<span></span>') +
+      (next ? `<a class="r" href="#${next.id}"><small>Sonraki ›</small>${esc(next.title)}</a>` : '<span></span>') + `</div>`;
+}
+function route(){
+  closeItem(true);
+  const id = location.hash.slice(1);
+  if (byId[id]) { showCat(id); home.hidden = true; cv.hidden = false; }
+  else { home.hidden = false; cv.hidden = true; current = null; }
+  scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+
+/* detail sheet */
+const sheet = document.getElementById('sheet'), backdrop = document.getElementById('backdrop');
+let lastFocus = null;
+function openItem(k){
+  const c = current, it = c.items[k]; lastFocus = document.activeElement;
+  document.getElementById('sHero').innerHTML = it.img ? `<img src="${esc(it.img)}" alt="${esc(it.name)}">` : `<div>${icon(c.id)}<span class="soon">Fotoğraf yakında</span></div>`;
+  const sc = document.getElementById('sCat'); sc.textContent = c.title; sc.lang = c.group === 'Bar' ? 'en' : 'tr';
+  document.getElementById('sTitle').textContent = it.name;
+  const pr = document.getElementById('sPrice'); pr.textContent = it.price || ''; pr.hidden = !it.price;
+  const d = document.getElementById('sDesc'); d.textContent = it.desc || ''; d.hidden = !it.desc;
+  const sv = document.getElementById('sVars'); sv.hidden = !it.prices; sv.innerHTML = it.prices ? it.prices.map(p => `<div><span>${esc(p[0])}</span><b>${esc(p[1])}</b></div>`).join('') : '';
+  const n = document.getElementById('sNote'); n.textContent = c.note || ''; n.hidden = !(c.note && /gluten/i.test(c.note));
+  sheet.classList.add('open'); backdrop.classList.add('open'); sheet.setAttribute('aria-hidden','false');
+  document.body.classList.add('lock'); sheet.scrollTop = 0;
+  document.getElementById('sClose').focus({preventScroll:true});
+}
+function closeItem(silent){
+  if (!sheet.classList.contains('open')) return;
+  sheet.classList.remove('open'); backdrop.classList.remove('open'); sheet.setAttribute('aria-hidden','true');
+  document.body.classList.remove('lock'); if (!silent && lastFocus) lastFocus.focus({preventScroll:true});
+}
+cvBody.addEventListener('click', e => { const b = e.target.closest('.item'); if (b) openItem(+b.dataset.k); });
+backdrop.addEventListener('click', () => closeItem());
+document.getElementById('sClose').addEventListener('click', () => closeItem());
+addEventListener('keydown', e => { if (e.key === 'Escape') closeItem(); });
+let y0 = null;
+sheet.addEventListener('touchstart', e => { y0 = sheet.scrollTop <= 0 ? e.touches[0].clientY : null; }, {passive:true});
+sheet.addEventListener('touchmove', e => { if (y0 === null) return; const dy = e.touches[0].clientY - y0; if (dy > 0) sheet.style.transform = `translateY(${dy}px)`; }, {passive:true});
+sheet.addEventListener('touchend', e => { if (y0 === null) return; const dy = e.changedTouches[0].clientY - y0; sheet.style.transform = ''; y0 = null; if (dy > 90) closeItem(); });
+
+route();
+</script>
+</body>
+</html>
