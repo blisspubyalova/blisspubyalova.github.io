@@ -159,7 +159,7 @@
   <p class="addr">Rüstem Paşa, Gazi Paşa Cd. No:32/B, 77100 Yalova Merkez/Yalova<br>Tel: <a href="tel:+905521522777">0552 152 27 77</a></p>
   <p>Alkollü içecekler 18 yaş altındaki kişilere servis edilmez.</p>
   <p>Alerjen bilgisi için lütfen servis personelimize danışınız.</p>
-  <p>Son güncelleme: 4 Aralık 2026</p>
+  <p>Son güncelleme: 5 Aralık 2026</p>
 </footer>
 
 <script>
@@ -174,7 +174,7 @@ const MENU = [
   { id:"baslangiclar", img:"img/01385.jpg", title:"Başlangıçlar", items:[
     { name:"Peynir Tabağı", img:"img/01382.jpg", thumb:"img/t/01382.jpg", desc:"Parmesan, gravyer, gouda, isli peynir, Ezine peyniri", price:"700 ₺" },
     { name:"Beet Carpaccio", img:"img/01604.jpg", thumb:"img/t/01604.jpg", desc:"Pancar, roka, gravyer, ceviz, özel sos", price:"400 ₺" },
-    { name:"Karışık Turşu Tabağı (Chow Chow)", img:"img/01700.jpg", thumb:"img/t/01700.jpg", desc:"Lahana, kornişon, erik, fasulye, havuç, bamya", price:"500 ₺" },
+    { name:"Karışık Turşu Tabağı (Chow Chow)", img:"img/01700.jpg", thumb:"img/t/01700.jpg", desc:"Lahana, kornişon, erik, fasulye, havuç, bamya", price:"200 ₺" },
     { name:"Olives, Pickles & Cheese", img:"img/02973.jpg", thumb:"img/t/02973.jpg", desc:"Kokteyl zeytin, kornişon turşu, Balkan sucuğu, gravyer", price:"400 ₺" },
   ]},
   { id:"salatalar", img:"img/01544.jpg", title:"Salatalar", items:[
@@ -184,7 +184,7 @@ const MENU = [
     { name:"Deniz Mahsullü Salata", img:"img/01544.jpg", thumb:"img/t/01544.jpg", desc:"Akdeniz yeşillikleri, kalamar, karides, iç midye, domates, salatalık, mısır, Meksika fasulyesi, özel sos", price:"650 ₺" },
   ]},
   { id:"borekler", img:"img/01775.jpg", title:"Çıtır Börekler", items:[
-    { name:"Avcı Böreği", desc:"Dana kıyma, soğan, ceviz, baharatlar", price:"400 ₺" },
+    { name:"Panelli Avcı Böreği", desc:"Dana kıyma, soğan, ceviz, baharatlar", price:"400 ₺" },
     { name:"Paçanga Böreği", img:"img/01836.jpg", thumb:"img/t/01836.jpg", desc:"Pastırma, kaşar peyniri, kapya biber, yeşil biber", price:"400 ₺" },
     { name:"Sigara Böreği", img:"img/01775.jpg", thumb:"img/t/01775.jpg", desc:"Ezine peyniri, maydanoz", price:"300 ₺" },
   ]},
@@ -198,15 +198,17 @@ const MENU = [
   ]},
   { id:"deniz-urunleri", img:"img/02106.jpg", title:"Deniz Ürünleri", note:"Bliss Special · Gluten içerir.", items:[
     { name:"Kalamar Tava", img:"img/02193.jpg", thumb:"img/t/02193.jpg", price:"700 ₺" },
-    { name:"Midye Tava", img:"img/02067.jpg", thumb:"img/t/02067.jpg", price:"650 ₺" },
+    { name:"Midye Tava", img:"img/02067.jpg", thumb:"img/t/02067.jpg", price:"600 ₺" },
     { name:"Bliss Karides", img:"img/02229.jpg", thumb:"img/t/02229.jpg", price:"800 ₺" },
     { name:"Bliss Fish", price:"700 ₺" },
     { name:"Midye Dolma", img:"img/02125.jpg", thumb:"img/t/02125.jpg", price:"450 ₺" },
   ]},
-  { id:"tostlar", title:"Güne Başlangıç", note:"Tost çeşitleri", items:[
-    { name:"Ayvalık Tost", price:"" },
-    { name:"Sucuklu Kaşarlı Tost", price:"" },
-    { name:"Kaşarlı Tost", price:"" },
+  { id:"cerezler", title:"Çerezler", items:[
+    { name:"Mısır Cips", price:"300 ₺" },
+    { name:"Patates Cips", price:"300 ₺" },
+    { name:"Karışık Çerez", price:"300 ₺" },
+    { name:"Tuzlu Fıstık", price:"200 ₺" },
+    { name:"Popcorn", price:"200 ₺" },
   ]},
   { id:"pizzalar", img:"img/02463.jpg", title:"Pizzalar", items:[
     { name:"Buffalo Soslu Tavuklu Pizza", img:"img/02429.jpg", thumb:"img/t/02429.jpg", desc:"Tavuk, buffalo sos, mozzarella, pizza sosu", price:"720 ₺" },
@@ -218,10 +220,6 @@ const MENU = [
     { name:"Fesleğenli Domatesli Fettuccine", img:"img/02555.jpg", thumb:"img/t/02555.jpg", price:"500 ₺" },
     { name:"Deniz Mahsullü Fettuccine", price:"750 ₺" },
     { name:"Pesto Soslu Fettuccine", img:"img/02367.jpg", thumb:"img/t/02367.jpg", price:"550 ₺" },
-  ]},
-  { id:"mezeler", title:"Mezeler", items:[
-    { name:"5'li Meze Seti", desc:"Rakı severler için", price:"" },
-    { name:"Beyaz Peynir", price:"" },
   ]},
   { id:"burgerler", img:"img/02622.jpg", title:"Burgerler", items:[
     { name:"Bliss Hamburger", img:"img/02573.jpg", thumb:"img/t/02573.jpg", price:"600 ₺" },
@@ -236,37 +234,14 @@ const MENU = [
     { name:"Tava Mezgit", img:"img/03007.jpg", thumb:"img/t/03007.jpg", price:"650 ₺" },
     { name:"Izgara Köfte", img:"img/02900.jpg", thumb:"img/t/02900.jpg", price:"650 ₺" },
     { name:"Izgara Tavuk", img:"img/02914.jpg", thumb:"img/t/02914.jpg", price:"550 ₺" },
-    { name:"Kuzu Uykuluklu Kokoreç", img:"img/02967.jpg", thumb:"img/t/02967.jpg", price:"750 ₺" },
-    { name:"Sac Kavurma", price:"" },
+    { name:"Kuzu Uykuluklu Atom Kokoreç", img:"img/02967.jpg", thumb:"img/t/02967.jpg", price:"750 ₺" },
   ]},
   { id:"tatlilar", title:"Tatlılar", items:[
     { name:"Sufle", price:"400 ₺" },
     { name:"San Sebastian Cheesecake", price:"400 ₺" },
   ]},
 
-  { group: "Bar" },
-  { id:"special-cocktails", img:"img/02305.jpg", title:"Special Cocktails", items:[
-    { name:"Passion Royal", desc:"Votka, passion fruit püresi, lime, vanilya şurubu, ananas suyu", price:"" },
-    { name:"Blue Lagoon", desc:"Votka, Blue Curaçao, limon suyu, limonlu gazoz", price:"" },
-    { name:"Strawberry Kiss", desc:"Votka, çilek püresi, lime, şeker şurubu, ananas suyu", price:"" },
-    { name:"Blackberry Mule", desc:"Votka, böğürtlen püresi, lime, ginger beer, şeker şurubu", price:"" },
-    { name:"Tropical Sunset", desc:"Beyaz rom, portakal suyu, ananas suyu, grenadine", price:"" },
-    { name:"Green Apple Fizz", desc:"Cin, yeşil elma şurubu, lime, şeker şurubu, soda", price:"" },
-    { name:"Golden Passion", desc:"Beyaz rom, passion fruit püresi, limon suyu, bal şurubu, mango suyu", price:"" },
-  ]},
-  { id:"klasik-kokteyller", img:"img/02281.jpg", title:"Klasik Kokteyller", items:[
-    { name:"Piña Colada", desc:"Beyaz rom, hindistan cevizi kreması, ananas suyu", price:"" },
-    { name:"Mojito", desc:"Beyaz rom, lime, şeker, taze nane, soda", price:"" },
-    { name:"Margarita", img:"img/02281.jpg", thumb:"img/t/02281.jpg", desc:"Tekila, Triple Sec, lime, tuzlu bardak kenarı", price:"" },
-    { name:"Cosmopolitan", desc:"Votka, Cointreau, lime, cranberry suyu", price:"" },
-    { name:"Negroni", desc:"Cin, Campari, kırmızı tatlı vermut", price:"" },
-    { name:"Aperol Spritz", desc:"Prosecco, Aperol, soda", price:"" },
-    { name:"Long Island Iced Tea", desc:"Votka, cin, beyaz rom, tekila, Triple Sec, limon suyu, şeker şurubu, kola", price:"" },
-    { name:"Lynchburg Lemonade", desc:"Jack Daniel's, Triple Sec, limon suyu, şeker şurubu, limonlu gazoz", price:"" },
-    { name:"Espresso Martini", desc:"Votka, kahve likörü, şeker şurubu, taze espresso", price:"" },
-    { name:"Jameson Irish Coffee", desc:"Jameson, sıcak filtre kahve, esmer şeker, çırpılmış krema", price:"" },
-    { name:"Jameson Whiskey Sour", desc:"Jameson, taze limon suyu, şeker şurubu · İsteğe bağlı yumurta akı ve Angostura", price:"" },
-  ]},  { id:"biralar", title:"Biralar", items:[
+  { group: "Bar" },  { id:"biralar", title:"Biralar", items:[
     { name:"Efes Malt", price:"200 ₺" },
     { name:"Efes Özel", price:"250 ₺" },
     { name:"Efes Pilsen", price:"200 ₺" },
@@ -334,6 +309,7 @@ const ICONS = {
   mezeler:'<circle cx="7" cy="8" r="4"/><circle cx="17" cy="8" r="4"/><circle cx="7" cy="17" r="4"/><circle cx="17" cy="17" r="4"/>',
   burgerler:'<path d="M4 11a8 6 0 0 1 16 0z"/><path d="M3 14c2 1.2 4 1.2 6 0s4-1.2 6 0 4 1.2 6 0"/><path d="M4.5 17h15a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3z"/>',
   'ana-yemekler':'<path d="M3 17h18"/><path d="M5 17a7 7 0 0 1 14 0"/><path d="M12 8V6.5"/><circle cx="12" cy="5.5" r="1"/><path d="M4 20h16"/>',
+  cerezler:'<path d="M4 11h16l-2 9H6z"/><circle cx="9" cy="8" r="2"/><circle cx="14" cy="7" r="2"/><circle cx="12" cy="10" r="1.5"/>',
   tatlilar:'<path d="M4 20V12l16-5v13z"/><path d="M4 12l16-5"/><path d="M4 15.5h16"/><circle cx="15" cy="5" r="1.3"/>',
   'special-cocktails':'<path d="M4 4h16l-8 9z"/><path d="M12 13v7M8 20h8"/><circle cx="14.5" cy="6.5" r="1.3"/><path d="M15.5 5.5l3-3"/>',
   'klasik-kokteyller':'<path d="M7 6h10l-1 15H8z"/><path d="M14 2l-1.5 12"/><path d="M7.4 11h9.2"/><circle cx="10.5" cy="15" r="1"/>',
